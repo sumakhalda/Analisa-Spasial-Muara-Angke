@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nature Amid Concrete — Muara Angke Site Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Signature element: tide-gauge scroll indicator -->
+  <div class="tide-gauge" aria-hidden="true">
+    <div class="tide-gauge__fill" id="tideFill"></div>
+    <div class="tide-gauge__ticks">
+      <span>4</span><span>3</span><span>2</span><span>1</span><span>0</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="section section--dark hero" id="hero">
+    <p class="eyebrow">SITE NOTE — MUARA ANGKE, JAKARTA UTARA</p>
+    <h1 class="hero__title">Rumah Karbon <br>di Balik Beton</h1>
+    <p class="hero__sub">Sebuah kawasan konservasi mangrove yang dijepit hiruk pikuk Jakarta</p>
+    <div class="hero__scroll-cue">Scroll untuk membaca ↓</div>
+    <button class="info-toggle" id="infoToggle" aria-expanded="false">ⓘ Mangrove 101</button>
+  </section>
+
+  <!-- INFO PANEL: mangrove 101 -->
+  <aside class="info-panel" id="infoPanel" aria-hidden="true">
+    <button class="info-panel__close" id="infoPanelClose" aria-label="Tutup">✕</button>
+    <p class="eyebrow">MANGROVE 101</p>
+    <h3>Hutan di Bibir Air </h3>
+    <p>Mangrove adalah ekosistem pesisir perairan payau tempat air tawar sungai bertemu air laut. 
+      Akarnya yang menjulur ke permukaan tanah sangat multifungsi: 
+      menahan tanah dari abrasi, sekaligus jadi tempat berkembang biak ikan dan udang.</p>
+    <p><strong>Apa itu karbon biru?</strong> Mangrove menyimpan karbon dalam
+      jumlah sangat besar — bukan hanya di batang dan daun, tapi terutama di lapisan tanah
+      berlumpur di bawahnya. Cadangan karbon itu terkubur dan tersimpan selama ratusan tahun selama
+      tidak dibongkar.</p>
+    <p>Indonesia adalah rumah bagi salah satu hamparan mangrove terluas di dunia — tapi juga
+      salah satu wilayah yang mengalami tekanan konversi lahan mangrove tercepat: baik untuk budidaya perairan maupun
+      perluasan kota.</p>
+    <p><strong>Mangrove Muara Angke</strong> Kawasan ini adalah salah satu sisa terakhir
+      hutan mangrove alami di pesisir Jakarta — bertahan sebagai kantong hijau kecil di tengah
+      salah satu kota terpadat di Asia Tenggara.</p>
+  </aside>
+  <div class="info-overlay" id="infoOverlay"></div>
+
+  <!-- SECTION 1: THE SQUEEZE -->
+  <section class="section section--paper" id="squeeze">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">FIELD NOTE — 01</p>
+      <h2>Jepitan Urban</h2>
+      <p class="lede">Peta di bawah menunjukkan batas kawasan konservasi (hijau) dan tiga cincin jarak — 500 m, 1 km, dan 2 km — yang dipakai untuk membaca seberapa dekat pembangunan kota mendekati kawasan lindung ini.</p>
+    </div>
+    
+    <!-- Wadah Peta Utama -->
+    <div class="map-frame">
+      <div id="map"></div>
+      
+      <!-- Legenda Peta (Kiri Bawah) -->
+      <div class="map-legend">
+        <div class="map-legend__item"><span class="swatch swatch--boundary"></span> Batas kawasan konservasi</div>
+        <div class="map-legend__item"><span class="swatch swatch--ring1"></span> Radius 500 m</div>
+        <div class="map-legend__item"><span class="swatch swatch--ring2"></span> Radius 1 km</div>
+        <div class="map-legend__item"><span class="swatch swatch--ring3"></span> Radius 2 km</div>
+      </div>
+      
+      <!-- Panel Info Terkunci (Kanan Atas) -->
+      <div class="ring-info-panel" id="ringInfoPanel">
+        <div class="ring-info-panel__placeholder">
+          Arahkan kursor ke area lingkaran untuk melihat analisis spasial.
+        </div>
+      </div>
+    </div>
+    <!-- Akhir Wadah Peta -->
+
+    <p class="map-caveat">* Batas & lokasi pada peta ini adalah data perkiraan </p>
+  </section>
+
+  <!-- SECTION 2: WHAT THE DATA SHOWS -->
+  <section class="section section--dark" id="data">
+    <div class="section__head">
+      <p class="eyebrow">FIELD NOTE — 02</p>
+      <h2>Membaca Tekanan Urban</h2>
+      <p class="lede">Hasil site analysis SINI dari GEOMAPID menunjukkan bahwa kawasan konservasi ini tidak berada di permadani alami. Ia dikepung oleh aktivitas demografi dan ekonomi yang padat, menciptakan kerentanan ekologis yang dianggap sebelah mata.</p>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <span class="stat-card__label">Luas "Benteng Terakhir"</span>
+        <span class="stat-card__value" data-stat="area">149,24 <small>ha</small></span>
+        <span class="stat-card__foot">Luas indikatif kawasan konservasi pesisir yang tersisa</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Tekanan Domestik (Radius Kritis)</span>
+        <span class="stat-card__value" data-stat="poi">2.712 <small>Jiwa/km²</small></span>
+        <span class="stat-card__foot">Kepadatan tinggi meningkatkan risiko limpasan limbah domestik harian</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-card__label">Paparan Aset Ekonomi</span>
+        <span class="stat-card__value" style="font-size:1.1rem;">168 <small>Aset Komersial</small></span>
+        <span class="stat-card__foot">Titik ritel/komersial yang diuntungkan dari perlindungan abrasi gratis oleh mangrove</span>
+      </div>
+    </div>
+    <p class="map-caveat" style="color: var(--silt); opacity: 0.7;">* Angka kepadatan dan komersial adalah gambaran konteks skala tekanan urban di wilayah Jakarta Utara. Mangrove berfungsi sebagai infrastruktur penyerap polusi (green infrastructure) bagi kawasan padat ini.</p>
+    <a class="map-link-btn" href="https://geo.mapid.io/view/6a8c6f6eba6cb8dfce9e66c8" target="_blank" rel="noopener">
+      Lihat peta site selection di GEOMAPID ↗
+    </a>
+  </section>
+
+  <!-- SECTION 3: WHY IT MATTERS (CARBON EQUIVALENCY) -->
+  <section class="section section--paper" id="carbon">
+    <div class="section__head">
+      <p class="eyebrow eyebrow--dark">FIELD NOTE — 03</p>
+      <h2>Brankas Karbon Jakarta</h2>
+      <p class="lede">Mangrove menyimpan karbon hingga 5x lebih banyak dari hutan tropis daratan. Kehilangan area seluas 149,24 hektare ini bukan sekadar hilangnya pohon, tapi terlepasnya "bom karbon" ke alam Jakarta.</p>
+    </div>
+    <div class="carbon-card">
+      <span class="carbon-card__eyebrow">Estimasi Cadangan Karbon Ekosistem</span>
+      <p class="carbon-card__figure">~141.778 <span>tCO₂e Tersimpan</span></p>
+      <p class="carbon-card__note">
+        <strong>Apa artinya bagi warga kota?</strong><br/>
+        Angka ini setara dengan menyerap dan meniadakan emisi gas buang dari <strong>± 30.800 mobil</strong> selama satu tahun penuh. Alih fungsi kawasan ini menjadi permukiman atau industri sama dengan melepaskan polusi puluhan ribu kendaraan ke atmosfer Jakarta yang sudah tercemar.
+      </p>
+      <br>
+      <p class="carbon-card__note" style="font-size: 0.75rem; opacity: 0.6;">
+        *Asumsi : rata-rata 950 tCO₂e/ha untuk simpanan biomassa dan karbon tanah mangrove estuari Indonesia. Ekuivalensi mobil berdasarkan standar EPA (4,6 metrik ton per kendaraan/tahun).
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 4: THE ASK -->
+  <section class="section section--dark ask" id="ask">
+    <p class="eyebrow">FIELD NOTE — 04</p>
+    <h2 class="ask__title">Ruang hijau pinggir kota<br/>bukan lahan kosong<br/></h2>
+    <p class="lede lede--ask">Rekomendasi: perusahaan yang beroperasi di sekitar kawasan pesisir Jakarta Utara dapat
+      memasukkan kawasan konservasi Muara Angke ke dalam strategi Nature-based Solutions / Biodiversity Net Gain
+      — bukan hanya sebagai kepatuhan, tapi sebagai aset ekologi yang berkelanjutan.</p>
+    <footer class="footer">
+      <span>Dibuat sebagai portofolio WebGIS &amp; location analysis · Azya NS 2026</span>
+    </footer>
+  </section>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="main.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <!-- Asisten Matematika Peta (Turf.js) -->
+  <script src="https://unpkg.com/@turf/turf@6/turf.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
+</body>
+</html>
